@@ -49,6 +49,9 @@ namespace OZZ::scene {
 
         [[nodiscard]] bool HasSceneEnded() const { return bEnded; }
 
+        /** Asked when the user closes the window; false keeps the application running (e.g. unsaved work). */
+        [[nodiscard]] virtual bool AllowWindowClose() { return true; }
+
     protected:
         rendering::RHIDevice* device{nullptr};
         std::unique_ptr<SceneLayerManager> layerManager{nullptr};

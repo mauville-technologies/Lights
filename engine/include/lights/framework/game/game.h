@@ -196,7 +196,8 @@ namespace OZZ::game {
         void initWindow() {
             OZZ::platform::WindowCallbacks callbacks{.OnWindowClose =
                                                          [this]() {
-                                                             bRunning = false;
+                                                             if (!scene || scene->AllowWindowClose())
+                                                                 bRunning = false;
                                                          },
                                                      .OnWindowResized =
                                                          [this](glm::ivec2 size) {
